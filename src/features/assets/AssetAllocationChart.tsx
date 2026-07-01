@@ -1,6 +1,6 @@
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from 'recharts';
 import { useStore } from '../../hooks/useStore';
-import type { Asset } from '../../types';
+import { classifyAsset } from '../../lib/assetUtils';
 import { useMemo } from 'react';
 
 const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#a855f7', '#ec4899', '#6366f1'];
@@ -16,26 +16,23 @@ export function AssetAllocationChart({ mode = 'summary', activeTab, includeLiabi
 
     const data = useMemo(() => {
         const activeSpace = settings.activeSpace;
-        const profileAssets = assets.filter(a => a.spaceId === activeSpace);
+        const profileAssets = assets.filter(a => a.spaceId === activeSpace && !a.excludeFromTotal);
 
-        // Helper to get bucket with fallback for legacy data
-        const getAssetBucket = (asset: Asset): string => {
-            if (asset.bucket) return asset.bucket;
-            if (['Cash', 'Bank Deposit', 'cash', 'saving'].includes(asset.type)) return 'cash';
-            if (['Stock', 'Bond', 'Fund certificate', 'Gold', 'Crypto', 'Business', 'investment'].includes(asset.type)) return 'investment';
-            if (asset.type === 'receivable') return 'receivable';
-            if (asset.type === 'payable') return 'payable';
-            return 'cash';
+        // Map detailed category to simplified chart bucket
+        // 'lending' and 'receivable' both show as 'receivable'; 'liabilities' shows as 'payable'
+        const chartBucket = (a: typeof profileAssets[0]): string => {
+            const cat = classifyAsset(a);
+            if (cat === 'liabilities') return 'payable';
+            if (cat === 'lending') return 'receivable';
+            return cat;
         };
 
         let grouped: Record<string, number> = {};
 
         if (mode === 'details' && activeTab) {
-            // Breakdown within the specific bucket (e.g., Cash, Investment, etc.)
             grouped = profileAssets
-                .filter(a => getAssetBucket(a) === activeTab)
+                .filter(a => chartBucket(a) === activeTab)
                 .reduce((acc, curr) => {
-                    // Use name as label for cash/receivable/payable, type for others (investment)
                     const label = ['cash', 'receivable', 'payable'].includes(activeTab)
                         ? curr.name
                         : curr.type.charAt(0).toUpperCase() + curr.type.slice(1);
@@ -43,17 +40,15 @@ export function AssetAllocationChart({ mode = 'summary', activeTab, includeLiabi
                     return acc;
                 }, {} as Record<string, number>);
         } else {
-            // Summary breakdown (Cash, Investment, Receivable, optionally Payable)
             grouped = profileAssets
-                .filter(a => includeLiabilities ? true : getAssetBucket(a) !== 'payable')
+                .filter(a => includeLiabilities ? true : chartBucket(a) !== 'payable')
                 .reduce((acc, curr) => {
-                    let label = 'Other';
-                    const bucket = getAssetBucket(curr);
-                    if (bucket === 'cash') label = 'Cash';
-                    else if (bucket === 'investment') label = 'Investments';
-                    else if (bucket === 'receivable') label = 'Receivable';
-                    else if (bucket === 'payable') label = 'Payable';
-
+                    const bucket = chartBucket(curr);
+                    const label =
+                        bucket === 'cash' ? 'Cash' :
+                        bucket === 'investment' ? 'Investments' :
+                        bucket === 'receivable' ? 'Receivable' :
+                        bucket === 'payable' ? 'Payable' : 'Other';
                     acc[label] = (acc[label] || 0) + curr.value;
                     return acc;
                 }, {} as Record<string, number>);
@@ -83,7 +78,7 @@ export function AssetAllocationChart({ mode = 'summary', activeTab, includeLiabi
     }
 
     return (
-        <div className="w-full h-full">
+        <div className="w-full h-full min-h-[300px] relative">
             <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
                     <Pie
@@ -91,11 +86,10 @@ export function AssetAllocationChart({ mode = 'summary', activeTab, includeLiabi
                         cx="50%"
                         cy="50%"
                         innerRadius={60}
-                        outerRadius={80}
+                        outerRadius={85}
                         fill="#8884d8"
                         paddingAngle={5}
                         dataKey="value"
-                        label={({ name, percent }) => `${name} ${((percent || 0) * 100).toFixed(0)}%`}
                     >
                         {data.map((_entry, index) => (
                             <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />

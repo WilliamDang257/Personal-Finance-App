@@ -14,6 +14,8 @@
         "budgetRules": "Budget Rules",
         "enforceUnique": "Enforce Unique Categories",
         "enforceUniqueDesc": "Prevent creating multiple budgets for the same category within a profile.",
+        "spaceSettings": "Space Settings",
+        "spaceSettingsDesc": "Manage configuration for this space.",
         "categoryManagement": "Category Management",
         "expenseCategories": "Expense Categories",
         "incomeCategories": "Income Categories",
@@ -49,11 +51,19 @@
             "confirmPin": "Confirm PIN",
             "pinMismatch": "PINs do not match",
             "currentPin": "Current PIN"
-        }
+        },
+        "aiAssistant": "AI Assistant",
+        "aiAssistantSettings": "AI Assistant Settings"
     },
     "dashboard": {
         "title": "Dashboard",
-        "subtitle": "Strategic overview of your financial health."
+        "subtitle": "Strategic overview of your financial health.",
+        "cashFlowTrends": "Cash Flow Trends",
+        "spendingByCategory": "Spending by Category",
+        "addTransaction": "Add Transaction",
+        "add": "Add",
+        "moreInsights": "More insights and smart suggestions coming soon...",
+        "exportReport": "Export Report"
     },
     "transactions": {
         "title": "Transactions",
@@ -91,23 +101,39 @@
     "assets": {
         "title": "Assets",
         "subtitle": "Manage your assets and liabilities.",
-        "cashAssets": "Cash & Receivable",
-        "liabilities": "Liabilities",
-        "cashSubtitle": "Track your cash, savings, and receivables.",
-        "liabilitiesSubtitle": "Manage your debts, loans, and other obligations.",
+        "cashAssets": "My Cash",
+        "liabilities": "Debt",
+        "cashSubtitle": "Track your cash and savings.",
+        "liabilitiesSubtitle": "Manage your debts and loans.",
         "netWorth": "Net Worth",
-        "totalCashAssets": "Total Cash & Receivable",
-        "totalLiabilities": "Total Liabilities",
+        "totalCash": "Total Cash",
+        "totalLiabilities": "Total Debt",
         "cash": "Cash",
         "receivables": "Receivables",
-        "cashEquivalents": "Cash & Equivalents",
-        "debtsPayables": "Debts & Payables",
+        "cashEquivalents": "Cash & Savings",
+        "cashEquivalentsTooltip": "Bank accounts, savings, and physical cash you can access immediately or within a short period.",
+        "debtsPayables": "Debts & Loans",
         "noItems": "No items in this section.",
         "total": "Total",
         "addAsset": "Add Asset",
         "addItem": "Add Item",
         "equity": "Cash & Receivable",
-        "totalEquity": "Total"
+        "totalEquity": "Total",
+        "receivablesTooltip": "Money owed to you by others - loans you've given, pending refunds, or expected payments.",
+        "myCash": "My Cash",
+        "moneyOwed": "Lending & Receivables",
+        "moneyOwedSubtitle": "Money others owe you.",
+        "moneyOwedTooltip": "Money that others owe you - loans you've given, pending refunds, or expected payments.",
+        "lendingAccounts": "Lending accounts",
+        "receivableAccounts": "Receivable accounts",
+        "otherAsset": "Other/ Physical asset",
+        "otherAssetSubtitle": "Other valuable items you own.",
+        "otherAssetTooltip": "Other valuable items like vehicles, equipment, jewelry, or collectibles.",
+        "debt": "Debt",
+        "debtSubtitle": "Money you owe to others.",
+        "excludeFromTotal": "Exclude from Total Asset",
+        "excludeFromTotalTooltip": "If enabled, this asset value will not be counted in your total net worth and dashboard totals.",
+        "excludedFromTotalBadge": "Excluded"
     },
     "investments": {
         "title": "Investments",
@@ -123,5 +149,79 @@
         "noHistory": "No investment history available.",
         "currentHoldings": "Current Holdings",
         "noAssets": "No investment assets found."
+    },
+    "userGuide": {
+        "title": "User Guide",
+        "subtitle": "Welcome to Personal Wealth. Choose how you want to learn.",
+        "howTo": "How-to Guidelines",
+        "howToDesc": "Explore detailed steps for managing your finances, assets, and app settings.",
+        "commonTasks": "Common Tasks",
+        "addTransaction": {
+            "title": "Adding a Transaction",
+            "desc": "To record a new expense or income:",
+            "step1": "Navigate to the Transactions page via the sidebar.",
+            "step2": "Click the 'Add Transaction' button at the top right.",
+            "step3": "Toggle Type: Select 'Expense' for money out or 'Income' for money in.",
+            "step4": "Fill in details: Amount, Category, Date, Note.",
+            "step5": "Click Save to verify it appears in your list.",
+            "tip": "Tip: Use the search bar to find past transactions by note or amount."
+        },
+        "manageBudgets": {
+            "title": "Managing Budgets",
+            "desc": "Keep your spending on track:",
+            "step1": "Go to the Budgets page.",
+            "step2": "Click 'Create Budget' to set a limit.",
+            "step3": "Sub-Budgets: Break down main categories (e.g., Housing) into specific items.",
+            "step4": "Period: Choose Monthly or Yearly.",
+            "step5": "The progress bar turns red if you exceed the limit!"
+        },
+        "trackAssets": {
+            "title": "Tracking Assets & Liabilities",
+            "equity": "Equity (Cash/Bank): Record liquid assets. Update balances manually.",
+            "investments": "Investments: Track stocks, crypto, gold. View allocation charts.",
+            "liabilities": "Liabilities (Debt): Log loans and payables. Reducing these increases Net Worth.",
+            "note": "Note: Asset values affect Net Worth but do not count as Income."
+        },
+        "usingSpaces": {
+            "title": "Using Spaces",
+            "desc": "Spaces are like separate profiles:",
+            "isolation": "Isolation: Personal data won't mix with Business.",
+            "switching": "Switching: Use the sidebar dropdown to toggle.",
+            "management": "Management: Go to Settings > Data Management to add/delete spaces."
+        },
+        "googleSheets": {
+            "title": "Google Sheets Sync",
+            "desc": "Automate transaction entry:",
+            "step1": "Contact Owner: Reach out to app admin to enable integration.",
+            "step2": "Prepare Sheet: Ensure matches template (Date, Amount, Category, Note).",
+            "step3": "Sync: Click 'Sync' in Settings to pull data.",
+            "status": "Status: Use 'Test Connection' to verify."
+        },
+        "cloudSync": {
+            "title": "Cloud Data Sync",
+            "desc": "Protect data against loss:",
+            "works": "How it works: Encrypted copy on secure cloud servers.",
+            "multiDevice": "Multi-Device: Log in anywhere to access data.",
+            "conflict": "Conflict: Local First architecture works offline.",
+            "manual": "Manual Action: Force Backup/Restore in Settings."
+        },
+        "faq": {
+            "title": "Frequently Asked Questions",
+            "safeQ": "Is my data safe?",
+            "safeA": "Yes! Data is stored locally. Cloud Sync is encrypted.",
+            "offlineQ": "Can I use it offline?",
+            "offlineA": "Yes, fully offline capable. Syncs when online.",
+            "resetQ": "How do I reset my data?",
+            "resetA": "Clear all data from Settings > Data Management. Irreversible!",
+            "syncQ": "Issues with syncing?",
+            "syncA": "If fails, contact Page Owner to refresh tokens."
+        }
+    },
+    "nav": {
+        "reminders": "Reminders",
+        "activityLog": "Activity Log",
+        "spaceSettings": "Space Settings",
+        "userGuide": "User Guide",
+        "myAsset": "My Asset"
     }
 }

@@ -14,6 +14,8 @@
         "budgetRules": "예산 규칙",
         "enforceUnique": "고유 카테고리 적용",
         "enforceUniqueDesc": "프로필 내에서 동일한 카테고리에 대해 여러 예산을 생성하지 못하도록 합니다.",
+        "spaceSettings": "스페이스 설정",
+        "spaceSettingsDesc": "이 스페이스의 설정을 관리합니다.",
         "categoryManagement": "카테고리 관리",
         "expenseCategories": "지출 카테고리",
         "incomeCategories": "수입 카테고리",
@@ -49,11 +51,19 @@
             "confirmPin": "PIN 확인",
             "pinMismatch": "PIN이 일치하지 않습니다",
             "currentPin": "현재 PIN"
-        }
+        },
+        "aiAssistant": "AI 어시스턴트",
+        "aiAssistantSettings": "AI 어시스턴트 설정"
     },
     "dashboard": {
         "title": "대시보드",
-        "subtitle": "재무 건강에 대한 전략적 개요."
+        "subtitle": "재무 건강에 대한 전략적 개요.",
+        "cashFlowTrends": "현금 흐름 추이",
+        "spendingByCategory": "카테고리별 지출",
+        "addTransaction": "거래 추가",
+        "add": "추가",
+        "moreInsights": "더 많은 인사이트와 스마트 제안이 곧 제공됩니다...",
+        "exportReport": "보고서 내보내기"
     },
     "transactions": {
         "title": "거래",
@@ -91,23 +101,40 @@
     "assets": {
         "title": "자산",
         "subtitle": "자산 및 부채를 관리합니다.",
-        "cashAssets": "현금 및 미수금",
+        "cashAssets": "내 현금",
         "liabilities": "부채",
-        "cashSubtitle": "현금, 저축 및 미수금을 추적합니다.",
-        "liabilitiesSubtitle": "부채, 대출 및 기타 의무를 관리합니다.",
+        "cashSubtitle": "현금과 저축을 추적합니다.",
+        "liabilitiesSubtitle": "부채와 대출을 관리합니다.",
         "netWorth": "순자산",
-        "totalCashAssets": "총 현금 및 미수금",
+        "totalCashAssets": "총 현금",
+        "totalCash": "총 현금",
         "totalLiabilities": "총 부채",
         "cash": "현금",
         "receivables": "미수금",
-        "cashEquivalents": "현금 및 등가물",
-        "debtsPayables": "부채 및 미지급금",
+        "cashEquivalents": "현금 및 저축",
+        "cashEquivalentsTooltip": "은행 계좌, 저축 및 즉시 또는 단기간 내에 접근할 수 있는 현금.",
+        "debtsPayables": "부채 및 대출",
         "noItems": "이 섹션에 항목이 없습니다.",
         "total": "합계",
         "addAsset": "자산 추가",
         "addItem": "항목 추가",
         "equity": "현금 및 미수금",
-        "totalEquity": "자산 합계"
+        "totalEquity": "자산 합계",
+        "receivablesTooltip": "다른 사람이 당신에게 빚진 돈 - 대출, 환불 대기, 또는 예상 결제 금액.",
+        "myCash": "내 현금",
+        "moneyOwed": "빌려준 돈",
+        "moneyOwedSubtitle": "다른 사람이 당신에게 빚진 돈.",
+        "moneyOwedTooltip": "다른 사람이 당신에게 빚진 돈 - 대출, 환불 대기, 또는 예상 결제 금액.",
+        "lendingAccounts": "대출 계좌",
+        "receivableAccounts": "미수금 계좌",
+        "otherAsset": "기타 자산/실물 자산",
+        "otherAssetSubtitle": "자동차, 장비, 보석 또는 수집품과 같은 기타 가치 있는 항목.",
+        "otherAssetTooltip": "자동차, 장비, 보석 또는 수집품과 같은 기타 가치 있는 항목.",
+        "debt": "부채",
+        "debtSubtitle": "당신이 다른 사람에게 빚진 돈.",
+        "excludeFromTotal": "총 자산에서 제외",
+        "excludeFromTotalTooltip": "활성화하면 이 자산의 가치가 총 순자산 및 홈 화면의 수치에 포함되지 않습니다.",
+        "excludedFromTotalBadge": "제외됨"
     },
     "investments": {
         "title": "투자",
@@ -123,5 +150,79 @@
         "noHistory": "투자 내역이 없습니다.",
         "currentHoldings": "현재 보유 자산",
         "noAssets": "투자 자산이 없습니다."
+    },
+    "userGuide": {
+        "title": "사용자 가이드",
+        "subtitle": "Personal Wealth에 오신 것을 환영합니다. 학습 방법을 선택하세요.",
+        "howTo": "상세 가이드",
+        "howToDesc": "재정, 자산 및 앱 설정을 관리하는 자세한 단계를 살펴보세요.",
+        "commonTasks": "일반 작업",
+        "addTransaction": {
+            "title": "거래 추가",
+            "desc": "새로운 지출 또는 수입을 기록하려면:",
+            "step1": "사이드바를 통해 거래 페이지로 이동합니다.",
+            "step2": "오른쪽 상단의 '거래 추가' 버튼을 클릭합니다.",
+            "step3": "유형 전환: 지출은 '지출', 수입은 '수입'을 선택합니다.",
+            "step4": "세부 정보 입력: 금액, 카테고리, 날짜, 메모.",
+            "step5": "저장을 클릭하여 목록에 표시되는지 확인합니다.",
+            "tip": "팁: 검색창을 사용하여 메모나 금액으로 과거 거래를 찾을 수 있습니다."
+        },
+        "manageBudgets": {
+            "title": "예산 관리",
+            "desc": "지출을 계획대로 유지하세요:",
+            "step1": "예산 페이지로 이동합니다.",
+            "step2": "'예산 만들기'를 클릭하여 한도를 설정합니다.",
+            "step3": "하위 예산: 주요 카테고리(예: 주거)를 세부 항목으로 나눕니다.",
+            "step4": "기간: 월간 또는 연간을 선택합니다.",
+            "step5": "한도를 초과하면 진행률 표시줄이 빨간색으로 변합니다!"
+        },
+        "trackAssets": {
+            "title": "자산 및 부채 추적",
+            "equity": "자본 (현금/은행): 유동 자산을 기록합니다. 잔액을 수동으로 업데이트합니다.",
+            "investments": "투자: 주식, 암호화폐, 금을 추적합니다. 배분 차트를 확인하세요.",
+            "liabilities": "부채: 대출 및 미지급금을 기록합니다. 부채를 줄이면 순자산이 증가합니다.",
+            "note": "참고: 자산 가치는 순자산에 영향을 주지만 수입으로 간주되지는 않습니다."
+        },
+        "usingSpaces": {
+            "title": "공간 사용",
+            "desc": "공간은 별도의 프로필과 같습니다:",
+            "isolation": "격리: 개인 데이터는 비즈니스 데이터와 섞이지 않습니다.",
+            "switching": "전환: 사이드바 드롭다운을 사용하여 전환합니다.",
+            "management": "관리: 설정 > 데이터 관리로 이동하여 공간을 추가/삭제합니다."
+        },
+        "googleSheets": {
+            "title": "Google 시트 동기화",
+            "desc": "거래 입력을 자동화합니다:",
+            "step1": "소유자 문의: 통합을 활성화하려면 앱 관리자에게 문의하세요.",
+            "step2": "시트 준비: 템플릿(날짜, 금액, 카테고리, 메모)과 일치하는지 확인하세요.",
+            "step3": "동기화: 설정에서 '동기화'를 클릭하여 데이터를 가져옵니다.",
+            "status": "상태: '연결 테스트'를 사용하여 확인하세요."
+        },
+        "cloudSync": {
+            "title": "클라우드 데이터 동기화",
+            "desc": "데이터 손실 방지:",
+            "works": "작동 방식: 보안 클라우드 서버에 암호화된 사본을 저장합니다.",
+            "multiDevice": "멀티 디바이스: 어디서나 로그인하여 데이터에 액세스할 수 있습니다.",
+            "conflict": "충돌: '로컬 우선' 아키텍처는 오프라인에서 작동합니다.",
+            "manual": "수동 조치: 설정에서 백업/복원을 강제할 수 있습니다."
+        },
+        "faq": {
+            "title": "자주 묻는 질문",
+            "safeQ": "제 데이터는 안전한가요?",
+            "safeA": "네! 데이터는 로컬에 저장됩니다. 클라우드 동기화는 암호화됩니다.",
+            "offlineQ": "오프라인에서 사용할 수 있나요?",
+            "offlineA": "네, 완전히 오프라인에서 사용 가능합니다. 온라인일 때 동기화됩니다.",
+            "resetQ": "데이터를 어떻게 재설정하나요?",
+            "resetA": "설정 > 데이터 관리에서 모든 데이터를 지울 수 있습니다. 되돌릴 수 없습니다!",
+            "syncQ": "동기화 문제?",
+            "syncA": "실패 시 페이지 소유자에게 문의하여 토큰을 갱신하세요."
+        }
+    },
+    "nav": {
+        "reminders": "알림",
+        "activityLog": "활동 기록",
+        "spaceSettings": "공간 설정",
+        "userGuide": "사용자 가이드",
+        "myAsset": "내 자산"
     }
 }

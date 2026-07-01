@@ -38,7 +38,7 @@ export function YTDSpendingCard({ selectedDate, viewMode }: Props) {
     return (
         <div className="rounded-xl border bg-card p-6 text-card-foreground shadow-sm">
             <div className="flex items-center justify-between mb-4">
-                <div className="rounded-full bg-red-500/10 p-3 text-red-500">
+                <div className="rounded-full bg-rose-100 dark:bg-rose-900/30 p-3 text-rose-500 dark:text-rose-400">
                     <CalendarRange className="h-5 w-5" />
                 </div>
             </div>

@@ -4,25 +4,44 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Winter Theme (Replacing Light) */
+    --background: 210 20% 99%;
+    /* #F8FAFC */
+    --foreground: 215 25% 27%;
+    /* Slate text for readability */
+
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 215 25% 27%;
+
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 142.1 76.2% 36.3%;
-    --primary-foreground: 355.7 100% 97.3%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --popover-foreground: 215 25% 27%;
+
+    --primary: 210 13% 50%;
+    /* #9AA6B2 darken for better contrast */
+    --primary-foreground: 210 20% 99%;
+
+    --secondary: 212 85% 96%;
+    /* #D9EAFD */
+    --secondary-foreground: 215 25% 27%;
+
+    --muted: 210 20% 96%;
+    /* #F1F5F9 */
+    --muted-foreground: 215 16% 47%;
+    /* #64748B */
+
+    --accent: 212 85% 96%;
+    /* #D9EAFD */
+    --accent-foreground: 215 25% 27%;
+
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 142.1 76.2% 36.3%;
+
+    --border: 210 25% 85%;
+    /* #BCCCDC */
+    --input: 210 25% 85%;
+
+    --ring: 210 13% 65%;
+    /* #9AA6B2 */
     --radius: 0.5rem;
   }
 
@@ -113,6 +132,183 @@
     --ring: 0 72% 51%;
     --radius: 0.5rem;
   }
+
+  /* Spring Theme */
+  .spring {
+    --background: 0 76% 96%;
+    --foreground: 338 30% 18%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 338 30% 18%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 338 30% 18%;
+
+    --primary: 338 91% 72%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 129 100% 96%;
+    --secondary-foreground: 150 30% 25%;
+
+    --muted: 205 93% 93%;
+    --muted-foreground: 205 30% 40%;
+
+    --accent: 129 60% 92%;
+    --accent-foreground: 150 30% 25%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 205 40% 88%;
+    --input: 205 40% 88%;
+
+    --ring: 338 91% 72%;
+    --radius: 0.625rem;
+
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Summer Theme */
+  .summer {
+    --background: 45 100% 97%;
+    --foreground: 180 30% 12%;
+
+    --card: 45 60% 99%;
+    --card-foreground: 180 30% 12%;
+
+    --popover: 45 60% 99%;
+    --popover-foreground: 180 30% 12%;
+
+    --primary: 175 68% 47%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 173 75% 92%;
+    --secondary-foreground: 175 50% 20%;
+
+    --muted: 173 40% 93%;
+    --muted-foreground: 175 20% 40%;
+
+    --accent: 55 100% 85%;
+    --accent-foreground: 35 60% 25%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 173 30% 88%;
+    --input: 173 30% 88%;
+
+    --ring: 28 100% 71%;
+    --radius: 0.625rem;
+
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Sea Theme */
+  .sea {
+    --background: 60 44% 95%;
+    --foreground: 201 53% 15%;
+
+    --card: 60 30% 98%;
+    --card-foreground: 201 53% 15%;
+
+    --popover: 60 30% 98%;
+    --popover-foreground: 201 53% 15%;
+
+    --primary: 213 56% 35%;
+    --primary-foreground: 60 44% 95%;
+
+    --secondary: 213 30% 90%;
+    --secondary-foreground: 213 56% 25%;
+
+    --muted: 60 20% 92%;
+    --muted-foreground: 201 25% 40%;
+
+    --accent: 37 67% 60%;
+    --accent-foreground: 201 53% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 213 20% 85%;
+    --input: 213 20% 85%;
+
+    --ring: 37 67% 60%;
+    --radius: 0.5rem;
+
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Space Theme - Refined */
+  .space {
+    --background: 230 65% 13%;
+    --foreground: 230 60% 94%;
+
+    --card: 230 55% 18%;
+    --card-foreground: 230 60% 94%;
+
+    --popover: 230 55% 18%;
+    --popover-foreground: 230 60% 94%;
+
+    --primary: 0 100% 67%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 230 45% 20%;
+    --secondary-foreground: 230 60% 94%;
+
+    --muted: 230 45% 20%;
+    --muted-foreground: 230 30% 70%;
+
+    --accent: 230 50% 25%;
+    --accent-foreground: 230 60% 94%;
+
+    /* Keep destructive red for actual errors, but softer than primary */
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders should be subtle structure, not harsh red */
+    --border: 227 38% 29%;
+    --input: 227 38% 29%;
+
+    --ring: 0 100% 67%;
+    --radius: 0.5rem;
+
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Fall Theme */
+  .fall {
+    --background: 19 33% 92%;
+    --foreground: 13 73% 19%;
+
+    --card: 19 50% 96%;
+    --card-foreground: 13 73% 19%;
+
+    --popover: 19 50% 96%;
+    --popover-foreground: 13 73% 19%;
+
+    --primary: 28 100% 64%;
+    --primary-foreground: 13 73% 10%;
+
+    --secondary: 13 77% 90%;
+    --secondary-foreground: 13 77% 20%;
+
+    --muted: 19 33% 85%;
+    --muted-foreground: 13 30% 40%;
+
+    --accent: 28 100% 85%;
+    --accent-foreground: 13 73% 19%;
+
+    --destructive: 13 77% 47%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 13 30% 80%;
+    --input: 13 30% 80%;
+
+    --ring: 28 100% 64%;
+    --radius: 0.75rem;
+
+    font-family: 'Inter', sans-serif;
+  }
 }
 
 @layer base {
@@ -122,6 +318,14 @@
 
   body {
     @apply bg-background text-foreground font-sans;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  /* Smooth theme transitions for all elements */
+  *,
+  *::before,
+  *::after {
+    transition: background-color 200ms ease, border-color 200ms ease, color 100ms ease;
   }
 
   /* Ensure SVG text uses the app font (likely Roboto) */
@@ -147,4 +351,10 @@
 
 ::-webkit-scrollbar-thumb:hover {
   @apply bg-muted-foreground/50;
+}
+
+/* Guide Mode Scroll Lock - Prevents jitter/glitch during tour */
+/* Guide Mode - Class preserved for potential styling hooks, but scroll locking removed to prevent layout shifts */
+body.guide-open {
+  /* overflow: hidden !important; - REMOVED: Causes layout jitter due to scrollbar removal */
 }

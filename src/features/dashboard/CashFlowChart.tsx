@@ -1,6 +1,11 @@
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
+import {
+    ComposedChart, Area, Line,
+    XAxis, YAxis, CartesianGrid, Tooltip,
+    ResponsiveContainer, Legend
+} from 'recharts';
 import { useStore } from '../../hooks/useStore';
 import { useMemo } from 'react';
+import { useCurrency } from '../../hooks/useCurrency';
 
 interface Props {
     selectedDate: Date;
@@ -9,6 +14,7 @@ interface Props {
 
 export function CashFlowChart({ selectedDate, viewMode }: Props) {
     const { transactions, settings } = useStore();
+    const { format } = useCurrency();
 
     const data = useMemo(() => {
         const targetYear = selectedDate.getFullYear();
@@ -17,13 +23,10 @@ export function CashFlowChart({ selectedDate, viewMode }: Props) {
         const result: Record<string, { income: number; expense: number }> = {};
 
         if (viewMode === 'year') {
-            // Initialize all 12 months for the selected year
             for (let i = 0; i < 12; i++) {
-                const d = new Date(targetYear, i, 1);
-                const key = d.toLocaleString('default', { month: 'short' });
+                const key = new Date(targetYear, i, 1).toLocaleString('default', { month: 'short' });
                 result[key] = { income: 0, expense: 0 };
             }
-
             transactions.forEach(t => {
                 if (t.spaceId !== activeSpace) return;
                 const d = new Date(t.date);
@@ -36,13 +39,10 @@ export function CashFlowChart({ selectedDate, viewMode }: Props) {
                 }
             });
         } else {
-            // Month View: Show Days
             const daysInMonth = new Date(targetYear, targetMonth + 1, 0).getDate();
             for (let i = 1; i <= daysInMonth; i++) {
-                const key = i.toString();
-                result[key] = { income: 0, expense: 0 };
+                result[i.toString()] = { income: 0, expense: 0 };
             }
-
             transactions.forEach(t => {
                 if (t.spaceId !== activeSpace) return;
                 const d = new Date(t.date);
@@ -59,29 +59,31 @@ export function CashFlowChart({ selectedDate, viewMode }: Props) {
         return Object.entries(result).map(([name, { income, expense }]) => ({
             name,
             Income: income,
-            Expense: expense
+            Expense: expense,
+            Net: income - expense,
         }));
     }, [transactions, settings.activeSpace, selectedDate, viewMode]);
-
-    const formatter = new Intl.NumberFormat('en-US', {
-        style: 'currency',
-        currency: settings.currency,
-        maximumFractionDigits: 0,
-    });
 
     return (
         <div className="h-full w-full min-h-[300px]">
             <ResponsiveContainer width="100%" height="100%">
-                <BarChart
-                    data={data}
-                    margin={{
-                        top: 20,
-                        right: 30,
-                        left: 20,
-                        bottom: 5,
-                    }}
-                >
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
+                <ComposedChart data={data} margin={{ top: 10, right: 20, left: 10, bottom: 5 }}>
+                    <defs>
+                        <linearGradient id="incomeGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="5%" stopColor="#22c55e" stopOpacity={0.28} />
+                            <stop offset="95%" stopColor="#22c55e" stopOpacity={0.02} />
+                        </linearGradient>
+                        <linearGradient id="expenseGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="5%" stopColor="#ef4444" stopOpacity={0.28} />
+                            <stop offset="95%" stopColor="#ef4444" stopOpacity={0.02} />
+                        </linearGradient>
+                    </defs>
+
+                    <CartesianGrid
+                        strokeDasharray="3 3"
+                        vertical={false}
+                        stroke="hsl(var(--border))"
+                    />
                     <XAxis
                         dataKey="name"
                         stroke="hsl(var(--muted-foreground))"
@@ -94,18 +96,57 @@ export function CashFlowChart({ selectedDate, viewMode }: Props) {
                         fontSize={12}
                         tickLine={false}
                         axisLine={false}
-                        tickFormatter={(value) => `$${value}`}
+                        tickFormatter={(v) => format(v)}
+                        width={80}
                     />
                     <Tooltip
-                        cursor={{ fill: 'hsl(var(--muted)/0.5)' }}
-                        contentStyle={{ backgroundColor: 'hsl(var(--popover))', borderColor: 'hsl(var(--border))', borderRadius: '8px' }}
+                        cursor={{ fill: 'hsl(var(--muted)/0.4)' }}
+                        contentStyle={{
+                            backgroundColor: 'hsl(var(--popover))',
+                            borderColor: 'hsl(var(--border))',
+                            borderRadius: '10px',
+                            boxShadow: '0 4px 16px rgba(0,0,0,0.12)',
+                        }}
                         itemStyle={{ color: 'hsl(var(--popover-foreground))' }}
-                        formatter={(value: number | undefined) => value !== undefined ? formatter.format(value) : ''}
+                        formatter={(value: number | undefined) =>
+                            value !== undefined ? format(value) : ''
+                        }
                     />
-                    <Legend />
-                    <Bar dataKey="income" name="Income" fill="#22c55e" radius={[4, 4, 0, 0]} />
-                    <Bar dataKey="expense" name="Expense" fill="#ef4444" radius={[4, 4, 0, 0]} />
-                </BarChart>
+                    <Legend
+                        wrapperStyle={{ fontSize: '12px', paddingTop: '8px' }}
+                    />
+
+                    <Area
+                        type="monotone"
+                        dataKey="Income"
+                        name="Income"
+                        stroke="#22c55e"
+                        strokeWidth={2}
+                        fill="url(#incomeGrad)"
+                        dot={false}
+                        activeDot={{ r: 5, strokeWidth: 0 }}
+                    />
+                    <Area
+                        type="monotone"
+                        dataKey="Expense"
+                        name="Expense"
+                        stroke="#ef4444"
+                        strokeWidth={2}
+                        fill="url(#expenseGrad)"
+                        dot={false}
+                        activeDot={{ r: 5, strokeWidth: 0 }}
+                    />
+                    <Line
+                        type="monotone"
+                        dataKey="Net"
+                        name="Net"
+                        stroke="#6366f1"
+                        strokeWidth={2}
+                        dot={false}
+                        activeDot={{ r: 5 }}
+                        strokeDasharray="5 3"
+                    />
+                </ComposedChart>
             </ResponsiveContainer>
         </div>
     );

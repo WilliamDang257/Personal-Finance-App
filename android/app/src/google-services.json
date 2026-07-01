@@ -1,0 +1,68 @@
+it'{
+  "project_info": {
+    "project_number": "222766469678",
+    "project_id": "personal-wealth-app",
+    "storage_bucket": "personal-wealth-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:222766469678:android:e619db3a6f255230c4c5bf",
+        "android_client_info": {
+          "package_name": "com.personalwealth.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "222766469678-9kqlauccbbf36cgjkrg7q1titnpdg4fd.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDnx4GWrkJPYNRgp-de0zIN7YWfAq7zgNc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "222766469678-9kqlauccbbf36cgjkrg7q1titnpdg4fd.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:222766469678:android:1d6e6b6031364a60c4c5bf",
+        "android_client_info": {
+          "package_name": "com.selfproject.personalwealth"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "222766469678-9kqlauccbbf36cgjkrg7q1titnpdg4fd.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDnx4GWrkJPYNRgp-de0zIN7YWfAq7zgNc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "222766469678-9kqlauccbbf36cgjkrg7q1titnpdg4fd.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

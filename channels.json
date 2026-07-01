@@ -1,0 +1,48 @@
+﻿{
+  "status": "success",
+  "result": {
+    "channels": [
+      {
+        "name": "projects/personal-wealth-app/sites/personal-wealth-app/channels/live",
+        "url": "https://personal-wealth-app.web.app",
+        "release": {
+          "name": "projects/personal-wealth-app/sites/personal-wealth-app/channels/live/releases/1771425659476000",
+          "version": {
+            "name": "projects/personal-wealth-app/sites/personal-wealth-app/versions/55a68748ae460e9a",
+            "status": "FINALIZED",
+            "config": {
+              "rewrites": [
+                {
+                  "glob": "**",
+                  "path": "/index.html"
+                }
+              ]
+            },
+            "labels": {
+              "deployment-tool": "cli-firebase"
+            },
+            "createTime": "2026-02-18T14:40:50.097658Z",
+            "createUser": {
+              "email": "tuanhung999.hn@gmail.com"
+            },
+            "finalizeTime": "2026-02-18T14:40:59.483346Z",
+            "finalizeUser": {
+              "email": "tuanhung999.hn@gmail.com"
+            },
+            "fileCount": "53",
+            "versionBytes": "2001591"
+          },
+          "type": "DEPLOY",
+          "releaseTime": "2026-02-18T14:40:59.476Z",
+          "message": "Deploy: PIN unlock functionality",
+          "releaseUser": {
+            "email": "tuanhung999.hn@gmail.com"
+          }
+        },
+        "createTime": "2026-01-31T09:02:16.022027079Z",
+        "updateTime": "2026-02-18T14:40:59.476Z",
+        "retainedReleaseCount": 2147483647
+      }
+    ]
+  }
+}

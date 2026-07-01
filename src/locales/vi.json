@@ -14,6 +14,8 @@
         "budgetRules": "Quy tắc ngân sách",
         "enforceUnique": "Áp dụng danh mục duy nhất",
         "enforceUniqueDesc": "Ngăn tạo nhiều ngân sách cho cùng một danh mục trong một hồ sơ.",
+        "spaceSettings": "Cài đặt Space",
+        "spaceSettingsDesc": "Quản lý cấu hình cho Space này.",
         "categoryManagement": "Quản lý danh mục",
         "expenseCategories": "Danh mục chi tiêu",
         "incomeCategories": "Danh mục thu nhập",
@@ -49,11 +51,19 @@
             "confirmPin": "Xác nhận mã PIN",
             "pinMismatch": "Mã PIN không khớp",
             "currentPin": "Mã PIN hiện tại"
-        }
+        },
+        "aiAssistant": "Trợ lý AI",
+        "aiAssistantSettings": "Cài đặt Trợ lý AI"
     },
     "dashboard": {
         "title": "Bảng điều khiển",
-        "subtitle": "Tổng quan chiến lược về tình hình tài chính của bạn."
+        "subtitle": "Tổng quan chiến lược về tình hình tài chính của bạn.",
+        "cashFlowTrends": "Xu hướng dòng tiền",
+        "spendingByCategory": "Chi tiêu theo danh mục",
+        "addTransaction": "Thêm giao dịch",
+        "add": "Thêm",
+        "moreInsights": "Thêm thông tin chi tiết và gợi ý thông minh sắp ra mắt...",
+        "exportReport": "Xuất báo cáo"
     },
     "transactions": {
         "title": "Giao dịch",
@@ -91,23 +101,39 @@
     "assets": {
         "title": "Tài sản",
         "subtitle": "Quản lý tài sản và nợ phải trả.",
-        "cashAssets": "Tiền mặt & Phải thu",
-        "liabilities": "Nợ phải trả",
-        "cashSubtitle": "Theo dõi tiền mặt, tiền tiết kiệm và các khoản phải thu.",
-        "liabilitiesSubtitle": "Quản lý các khoản nợ, khoản vay và nghĩa vụ tài chính.",
+        "cashAssets": "Tiền của tôi",
+        "liabilities": "Nợ",
+        "cashSubtitle": "Theo dõi tiền mặt và tiền tiết kiệm.",
+        "liabilitiesSubtitle": "Quản lý các khoản nợ và khoản vay.",
         "netWorth": "Giá trị ròng",
-        "totalCashAssets": "Tổng Tiền mặt & Phải thu",
-        "totalLiabilities": "Tổng nợ phải trả",
+        "totalCash": "Tổng tiền mặt",
+        "totalLiabilities": "Tổng nợ",
         "cash": "Tiền mặt",
         "receivables": "Phải thu",
-        "cashEquivalents": "Tiền mặt & Tương đương",
-        "debtsPayables": "Nợ & Phải trả",
+        "cashEquivalents": "Tiền mặt & Tiết kiệm",
+        "cashEquivalentsTooltip": "Tài khoản ngân hàng, tiền tiết kiệm và tiền mặt bạn có thể sử dụng ngay hoặc trong thời gian ngắn.",
+        "debtsPayables": "Nợ & Khoản vay",
         "noItems": "Không có mục nào trong phần này.",
         "total": "Tổng",
         "addAsset": "Thêm Tài sản",
         "addItem": "Thêm Mục",
         "equity": "Tiền mặt & Phải thu",
-        "totalEquity": "Tổng"
+        "totalEquity": "Tổng",
+        "receivablesTooltip": "Tiền người khác đang nợ bạn - khoản cho vay, hoàn tiền đang chờ, hoặc các khoản thanh toán dự kiến.",
+        "myCash": "Tiền của tôi",
+        "moneyOwed": "Cho vay & Phải thu",
+        "moneyOwedSubtitle": "Tiền người khác nợ bạn.",
+        "moneyOwedTooltip": "Tiền người khác đang nợ bạn - khoản cho vay, hoàn tiền đang chờ, hoặc các khoản thanh toán dự kiến.",
+        "lendingAccounts": "Tài khoản cho vay",
+        "receivableAccounts": "Tài khoản phải thu",
+        "otherAsset": "Tài sản khác/ Vật chất",
+        "otherAssetSubtitle": "Các tài sản có giá trị khác của bạn.",
+        "otherAssetTooltip": "Các vật phẩm có giá trị khác như xe cộ, thiết bị, trang sức hoặc đồ sưu tầm.",
+        "debt": "Nợ",
+        "debtSubtitle": "Tiền bạn nợ người khác.",
+        "excludeFromTotal": "Loại trừ khỏi tổng tài sản",
+        "excludeFromTotalTooltip": "Nếu bật, giá trị tài sản này sẽ không được tính vào tổng tài sản ròng và các con số trên trang chủ.",
+        "excludedFromTotalBadge": "Đã loại trừ"
     },
     "investments": {
         "title": "Đầu tư",
@@ -123,5 +149,79 @@
         "noHistory": "Chưa có lịch sử đầu tư.",
         "currentHoldings": "Danh mục Hiện tại",
         "noAssets": "Chưa có tài sản đầu tư."
+    },
+    "userGuide": {
+        "title": "Hướng dẫn Sử dụng",
+        "subtitle": "Chào mừng đến với Tài sản Cá nhân. Chọn cách bạn muốn tìm hiểu.",
+        "howTo": "Hướng dẫn Chi tiết",
+        "howToDesc": "Khám phá các bước chi tiết để quản lý tài chính, tài sản và cài đặt ứng dụng.",
+        "commonTasks": "Tác vụ Thường gặp",
+        "addTransaction": {
+            "title": "Thêm Giao dịch",
+            "desc": "Để ghi lại chi tiêu hoặc thu nhập mới:",
+            "step1": "Điều hướng đến trang Giao dịch qua thanh bên.",
+            "step2": "Nhấn nút 'Thêm Giao dịch' ở góc trên bên phải.",
+            "step3": "Chuyển Loại: Chọn 'Chi tiêu' cho tiền ra hoặc 'Thu nhập' cho tiền vào.",
+            "step4": "Điền chi tiết: Số tiền, Danh mục, Ngày, Ghi chú.",
+            "step5": "Nhấn Lưu để xác nhận giao dịch xuất hiện trong danh sách.",
+            "tip": "Mẹo: Sử dụng thanh tìm kiếm để tìm giao dịch cũ theo ghi chú hoặc số tiền."
+        },
+        "manageBudgets": {
+            "title": "Quản lý Ngân sách",
+            "desc": "Giữ chi tiêu đúng hướng:",
+            "step1": "Đi đến trang Ngân sách.",
+            "step2": "Nhấn 'Tạo Ngân sách' để đặt giới hạn.",
+            "step3": "Ngân sách con: Chia nhỏ danh mục chính thành các mục cụ thể.",
+            "step4": "Kỳ hạn: Chọn Hàng tháng hoặc Hàng năm.",
+            "step5": "Thanh tiến trình sẽ chuyển sang màu đỏ nếu bạn vượt quá giới hạn!"
+        },
+        "trackAssets": {
+            "title": "Theo dõi Tài sản & Nợ",
+            "equity": "Vốn chủ sở hữu (Tiền mặt/Ngân hàng): Ghi lại tài sản thanh khoản. Cập nhật thủ công.",
+            "investments": "Đầu tư: Theo dõi cổ phiếu, tiền điện tử, vàng. Xem biểu đồ phân bổ.",
+            "liabilities": "Nợ phải trả (Nợ): Ghi lại các khoản vay và phải trả. Giảm nợ giúp tăng Giá trị ròng.",
+            "note": "Lưu ý: Giá trị tài sản ảnh hưởng đến Giá trị ròng nhưng không tính là Thu nhập."
+        },
+        "usingSpaces": {
+            "title": "Sử dụng Không gian",
+            "desc": "Không gian giống như các hồ sơ riêng biệt:",
+            "isolation": "Cách ly: Dữ liệu cá nhân sẽ không trộn lẫn với Kinh doanh.",
+            "switching": "Chuyển đổi: Sử dụng menu thả xuống ở thanh bên để chuyển đổi.",
+            "management": "Quản lý: Vào Cài đặt > Quản lý dữ liệu để thêm/xóa không gian."
+        },
+        "googleSheets": {
+            "title": "Đồng bộ Google Sheets",
+            "desc": "Tự động nhập giao dịch:",
+            "step1": "Liên hệ Chủ sở hữu: Liên hệ quản trị viên ứng dụng để bật tích hợp.",
+            "step2": "Chuẩn bị Sheet: Đảm bảo khớp mẫu (Ngày, Số tiền, Danh mục, Ghi chú).",
+            "step3": "Đồng bộ: Nhấn 'Đồng bộ' trong Cài đặt để lấy dữ liệu.",
+            "status": "Trạng thái: Sử dụng 'Kiểm tra kết nối' để xác minh."
+        },
+        "cloudSync": {
+            "title": "Đồng bộ Đám mây",
+            "desc": "Bảo vệ dữ liệu khỏi mất mát:",
+            "works": "Cách hoạt động: Bản sao mã hóa trên máy chủ đám mây an toàn.",
+            "multiDevice": "Đa thiết bị: Đăng nhập ở bất cứ đâu để truy cập dữ liệu.",
+            "conflict": "Xung đột: Kiến trúc 'Ưu tiên cục bộ' hoạt động ngoại tuyến.",
+            "manual": "Thủ công: Buộc Sao lưu/Khôi phục trong Cài đặt."
+        },
+        "faq": {
+            "title": "Câu hỏi thường gặp",
+            "safeQ": "Dữ liệu của tôi có an toàn không?",
+            "safeA": "Có! Dữ liệu được lưu trữ cục bộ. Đồng bộ đám mây được mã hóa.",
+            "offlineQ": "Tôi có thể dùng ngoại tuyến không?",
+            "offlineA": "Có, hoàn toàn có thể. Đồng bộ khi trực tuyến.",
+            "resetQ": "Làm sao để đặt lại dữ liệu?",
+            "resetA": "Xóa tất cả dữ liệu từ Cài đặt > Quản lý dữ liệu. Không thể hoàn tác!",
+            "syncQ": "Vấn đề khi đồng bộ?",
+            "syncA": "Nếu thất bại, liên hệ Chủ sở hữu Trang để làm mới mã thông báo."
+        }
+    },
+    "nav": {
+        "reminders": "Nhắc nhở",
+        "activityLog": "Nhật ký hoạt động",
+        "spaceSettings": "Cài đặt không gian",
+        "userGuide": "Hướng dẫn sử dụng",
+        "myAsset": "Tài sản của tôi"
     }
 }

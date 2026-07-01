@@ -20,7 +20,7 @@ export default function RemindersPage() {
     };
 
     return (
-        <div className="p-4 md:p-6 space-y-6 pb-20 md:pb-6 font-sans animate-in fade-in duration-300">
+        <div id="reminders-page" className="p-4 md:p-6 space-y-6 pb-20 md:pb-6 font-sans animate-in fade-in duration-300">
             {/* Header */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
@@ -41,7 +41,7 @@ export default function RemindersPage() {
             </div>
 
             {/* Filter Tabs */}
-            <div className="flex overflow-x-auto pb-2 gap-2 scrollbar-hide">
+            <div className="flex overflow-x-auto p-1 pb-2 gap-2 scrollbar-hide">
                 {[
                     { id: 'upcoming', label: 'Upcoming', icon: Clock },
                     { id: 'missed', label: 'Overdue', icon: AlertTriangle },

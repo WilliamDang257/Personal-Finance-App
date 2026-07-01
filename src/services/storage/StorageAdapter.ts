@@ -3,17 +3,17 @@
  * 
  * Defines a unified interface for different storage backends:
  * - Local: Browser localStorage
- * - Google Sheets: Manual sync to Google Sheets
  * - Firebase: Real-time cloud sync
+ * - Cloud: Firebase-only storage
  * - Hybrid: Local + Firebase for best performance
  */
 
-import type { Transaction, Asset, Budget, AppSettings, Reminder } from '../../types';
+import type { Transaction, Asset, Budget, AppSettings, Reminder, InvestmentLog, Gathering } from '../../types';
 
 /**
  * Storage modes available
  */
-export type StorageMode = 'local' | 'google-sheets' | 'firebase';
+export type StorageMode = 'local' | 'firebase' | 'cloud';
 
 /**
  * Wrapper for syncable documents with metadata
@@ -46,12 +46,17 @@ export interface StorageAdapter {
      */
     disconnect(): Promise<void>;
 
+    /**
+     * Switch the active space (for multi-space storage like Firebase)
+     */
+    switchSpace?(spaceId: string): void;
+
     // ===== Transactions =====
 
     /**
      * Get all transactions
      */
-    getTransactions(): Promise<Transaction[]>;
+    getTransactions(options?: { limit?: number; offset?: number }): Promise<Transaction[]>;
 
     /**
      * Get a single transaction by ID
@@ -86,60 +91,88 @@ export interface StorageAdapter {
     getAsset(id: string): Promise<Asset | null>;
 
     /**
-     * Save a new asset
+     * Save or update an asset.
+     * @param asset The asset to save or update.
      */
     saveAsset(asset: Asset): Promise<void>;
 
     /**
-     * Update an existing asset
-     */
-    updateAsset(asset: Asset): Promise<void>;
-
-    /**
-     * Delete an asset
+     * Delete an asset by ID.
+     * @param id Asset ID
      */
     deleteAsset(id: string): Promise<void>;
 
-    // ===== Budgets =====
-
     /**
-     * Get all budgets
+     * Update an existing asset.
+     * @param asset The asset to update.
+     */
+    updateAsset(asset: Asset): Promise<void>;
+
+    // Budgets
+    /**
+     * Retrieve all budgets.
+     * @returns Array of Budget objects.
      */
     getBudgets(): Promise<Budget[]>;
 
     /**
-     * Get a single budget by ID
+     * Get a single budget by ID.
+     * @param id The ID of the budget to retrieve.
+     * @returns The Budget object or null if not found.
      */
     getBudget(id: string): Promise<Budget | null>;
 
     /**
-     * Save a new budget
+     * Save or update a budget.
+     * @param budget The budget to save or update.
      */
     saveBudget(budget: Budget): Promise<void>;
 
     /**
-     * Update an existing budget
-     */
-    updateBudget(budget: Budget): Promise<void>;
-
-    /**
-     * Delete a budget
+     * Delete a budget by ID.
+     * @param id Budget ID
      */
     deleteBudget(id: string): Promise<void>;
 
-    // ===== Settings =====
+    /**
+     * Update an existing budget.
+     * @param budget The budget to update.
+     */
+    updateBudget(budget: Budget): Promise<void>;
+
+    // Reminders
+    /**
+     * Retrieve all reminders.
+     * @returns Array of Reminder objects.
+     */
+    getReminders(): Promise<Reminder[]>;
 
     /**
-     * Get user settings
+     * Save or update a reminder.
+     * @param reminder The reminder to save or update.
+     */
+    saveReminder(reminder: Reminder): Promise<void>;
+
+    /**
+     * Delete a reminder by ID.
+     * @param id Reminder ID
+     */
+    deleteReminder(id: string): Promise<void>;
+
+    // Settings
+    /**
+     * Retrieve application settings.
+     * @returns The AppSettings object or null if not found.
      */
     getSettings(): Promise<AppSettings | null>;
 
     /**
-     * Save user settings
+     * Save application settings.
+     * Note: Settings are typically singleton per space.
+     * @param settings The AppSettings object to save.
      */
     saveSettings(settings: AppSettings): Promise<void>;
 
-    // ===== Sync Management =====
 
     /**
      * Get the last synchronization time
@@ -162,11 +195,15 @@ export interface StorageAdapter {
      */
     onDataChanged(callback: () => void): () => void;
 
-    // ===== Reminders =====
+    // ===== Investment Logs (Optional) =====
+    getInvestmentLogs?(): Promise<InvestmentLog[]>;
+    saveInvestmentLog?(log: InvestmentLog): Promise<void>;
 
-    getReminders(): Promise<Reminder[]>;
-    saveReminder(reminder: Reminder): Promise<void>;
-    deleteReminder(id: string): Promise<void>;
+    // ===== Gatherings =====
+    getGatherings?(): Promise<Gathering[]>;
+    saveGathering?(gathering: Gathering): Promise<void>;
+    updateGathering?(gathering: Gathering): Promise<void>;
+    deleteGathering?(id: string): Promise<void>;
 }
 
 /**
@@ -177,5 +214,7 @@ export interface AppData {
     assets: Asset[];
     budgets: Budget[];
     reminders: Reminder[];
+    investmentLogs?: InvestmentLog[];
+    gatherings?: Gathering[];
     settings: AppSettings | null;
 }

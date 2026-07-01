@@ -18,6 +18,11 @@ export function TransactionForm({ onClose, initialData }: TransactionFormProps) 
     const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
     const [note, setNote] = useState('');
 
+    // Deriving categories based on type
+    const currentCategories = type === 'income'
+        ? (settings.categories?.income || [])
+        : (settings.categories?.expense || []);
+
     // Initialize with correct defaults
     useEffect(() => {
         if (initialData) {
@@ -27,8 +32,11 @@ export function TransactionForm({ onClose, initialData }: TransactionFormProps) 
             setDescription(initialData.description);
             setDate(initialData.date);
             setNote(initialData.note || '');
+        } else if (!category && currentCategories.length > 0) {
+            // Set default category for new transactions
+            setCategory(currentCategories[0]);
         }
-    }, [initialData]);
+    }, [initialData, currentCategories, category]);
 
     const handleTypeChange = (newType: TransactionType) => {
         setType(newType);
@@ -43,14 +51,30 @@ export function TransactionForm({ onClose, initialData }: TransactionFormProps) 
         }
     };
 
+    const formatAmount = (val: string) => {
+        if (!val) return '';
+        const [int, dec] = val.split('.');
+        const formattedInt = int.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        return dec !== undefined ? `${formattedInt}.${dec}` : formattedInt;
+    };
+
+    const handleAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const raw = e.target.value.replace(/,/g, '');
+        if (/^\d*\.?\d*$/.test(raw)) {
+            setAmount(raw);
+        }
+    };
+
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        if (!amount || !category || !description) return;
+        
+        const numAmount = parseFloat(amount);
+        if (!amount || isNaN(numAmount) || numAmount <= 0 || !category || !description) return;
 
         const transactionData = {
             id: initialData ? initialData.id : crypto.randomUUID(),
             date,
-            amount: parseFloat(amount),
+            amount: numAmount,
             type,
             category,
             description,
@@ -65,10 +89,6 @@ export function TransactionForm({ onClose, initialData }: TransactionFormProps) 
         }
         onClose();
     };
-
-    const currentCategories = type === 'income'
-        ? (settings.categories?.income || [])
-        : (settings.categories?.expense || []);
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
@@ -104,20 +124,20 @@ export function TransactionForm({ onClose, initialData }: TransactionFormProps) 
                     </div>
 
                     <div className="space-y-2">
-                        <label className="text-sm font-medium">Amount</label>
+                        <label className="text-sm font-medium">Amount <span className="text-red-500">*</span></label>
                         <input
-                            type="number"
-                            value={amount}
-                            onChange={(e) => setAmount(e.target.value)}
+                            type="text"
+                            inputMode="decimal"
+                            value={formatAmount(amount)}
+                            onChange={handleAmountChange}
                             className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                             placeholder="0"
-                            step="0.01"
                             required
                         />
                     </div>
 
                     <div className="space-y-2">
-                        <label className="text-sm font-medium">Category</label>
+                        <label className="text-sm font-medium">Category <span className="text-red-500">*</span></label>
                         <select
                             value={category}
                             onChange={(e) => setCategory(e.target.value)}
@@ -131,7 +151,7 @@ export function TransactionForm({ onClose, initialData }: TransactionFormProps) 
                     </div>
 
                     <div className="space-y-2">
-                        <label className="text-sm font-medium">Date</label>
+                        <label className="text-sm font-medium">Date <span className="text-red-500">*</span></label>
                         <input
                             type="date"
                             value={date}
@@ -142,7 +162,7 @@ export function TransactionForm({ onClose, initialData }: TransactionFormProps) 
                     </div>
 
                     <div className="space-y-2">
-                        <label className="text-sm font-medium">Description</label>
+                        <label className="text-sm font-medium">Description <span className="text-red-500">*</span></label>
                         <input
                             type="text"
                             value={description}

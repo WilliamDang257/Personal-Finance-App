@@ -25,6 +25,10 @@ export const app = hasApiKey ? initializeApp(firebaseConfig) : (null as unknown 
 export const auth = hasApiKey && app ? getAuth(app) : (null as unknown as ReturnType<typeof getAuth>);
 export const db = hasApiKey && app ? getFirestore(app) : (null as unknown as ReturnType<typeof getFirestore>);
 export const googleProvider = new GoogleAuthProvider();
+googleProvider.addScope('https://www.googleapis.com/auth/drive.appdata');
+googleProvider.setCustomParameters({
+    prompt: 'select_account consent'
+});
 
 // Enable offline persistence (allows offline access)
 if (hasApiKey && db) {

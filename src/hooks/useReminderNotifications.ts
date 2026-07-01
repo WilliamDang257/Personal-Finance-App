@@ -3,15 +3,15 @@ import { useStore } from './useStore';
 import { differenceInMinutes } from 'date-fns';
 
 export function useReminderNotifications() {
-    const { reminders, settings } = useStore();
+    const { reminders } = useStore();
     const notifiedReminders = useRef<Set<string>>(new Set());
 
-    // Request permission on mount
-    useEffect(() => {
-        if ('Notification' in window && Notification.permission === 'default') {
-            Notification.requestPermission();
-        }
-    }, [settings.notifications?.enabled]); // Assuming settings might hav notifications toggle later, for now just run
+    // Request permission on mount logic removed, we will ask explicitly in UI
+    // useEffect(() => {
+    //     if ('Notification' in window && Notification.permission === 'default') {
+    //         Notification.requestPermission();
+    //     }
+    // }, [settings.notifications?.enabled]);
 
     useEffect(() => {
         // If notifications not supported or not granted, do nothing

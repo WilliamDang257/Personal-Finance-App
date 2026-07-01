@@ -6,45 +6,36 @@
  */
 
 import type { StorageAdapter, StorageMode } from './StorageAdapter';
-import { LocalStorageAdapter } from './LocalStorageAdapter';
+// import { LocalStorageAdapter } from './LocalStorageAdapter';
+import { IndexedDBAdapter } from './IndexedDBAdapter';
 import { FirebaseAdapter } from './FirebaseAdapter';
 
-
 export class StorageFactory {
-    private static instance: StorageAdapter | null = null;
-    private static currentMode: StorageMode = 'local';
+    private static adapters: Map<StorageMode, StorageAdapter> = new Map();
 
     /**
      * Get the current storage adapter instance.
      * Creates it if it doesn't exist.
      */
     static async getAdapter(mode: StorageMode = 'local'): Promise<StorageAdapter> {
-        // If mode changed or no instance, create new one
-        if (!this.instance || this.currentMode !== mode) {
-            // cleanup previous if exists
-            if (this.instance) {
-                // We don't disconnect here because we might want to keep connections alive
-                // or handle migration. For now, we'll just switch references.
-                // But properly, we might want to call disconnect() if it's expensive.
-            }
-
-            this.currentMode = mode;
-            this.instance = this.createAdapter(mode);
-            await this.instance.initialize();
+        if (!this.adapters.has(mode)) {
+            const adapter = this.createAdapter(mode);
+            await adapter.initialize();
+            this.adapters.set(mode, adapter);
         }
-
-        return this.instance;
+        return this.adapters.get(mode)!;
     }
 
-    private static createAdapter(mode: StorageMode): StorageAdapter {
+    private static createAdapter(mode: StorageMode | string): StorageAdapter {
         switch (mode) {
             case 'local':
-                return new LocalStorageAdapter();
+                return new IndexedDBAdapter();
             case 'firebase':
+            case 'cloud':
                 return new FirebaseAdapter();
             default:
                 console.warn(`Unknown storage mode: ${mode}, falling back to local`);
-                return new LocalStorageAdapter();
+                return new IndexedDBAdapter();
         }
     }
 
@@ -52,6 +43,6 @@ export class StorageFactory {
      * Force reset the adapter (useful when settings change)
      */
     static async reset(): Promise<void> {
-        this.instance = null;
+        this.adapters.clear();
     }
 }

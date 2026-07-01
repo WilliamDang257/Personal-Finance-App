@@ -1,0 +1,76 @@
+Starting a Gradle Daemon, 1 incompatible Daemon could not be reused, use --status for details
+
+> Configure project :app
+WARNING: Using flatDir should be avoided because it doesn't support any meta-data formats.
+
+> Configure project :capacitor-cordova-android-plugins
+WARNING: Using flatDir should be avoided because it doesn't support any meta-data formats.
+
+> Task :app:signingReport
+Variant: debug
+Config: debug
+Store: C:\Users\tuanh\.android\debug.keystore
+Alias: AndroidDebugKey
+MD5: 1D:7A:63:80:08:5B:6D:58:0E:C7:BA:E8:A2:65:B8:72
+SHA1: 15:5F:A1:BE:87:3A:CA:DA:54:BC:EE:B0:E8:C1:F2:3A:CC:40:61:F5
+SHA-256: 5E:DE:84:68:52:AA:33:B3:6A:8D:FB:42:81:7B:D8:47:DA:70:D4:AE:3F:1C:2E:53:31:12:8B:10:AC:1A:0F:30
+Valid until: Thursday, February 10, 2056
+----------
+Variant: release
+Config: null
+Store: null
+Alias: null
+----------
+Variant: debugAndroidTest
+Config: debug
+Store: C:\Users\tuanh\.android\debug.keystore
+Alias: AndroidDebugKey
+MD5: 1D:7A:63:80:08:5B:6D:58:0E:C7:BA:E8:A2:65:B8:72
+SHA1: 15:5F:A1:BE:87:3A:CA:DA:54:BC:EE:B0:E8:C1:F2:3A:CC:40:61:F5
+SHA-256: 5E:DE:84:68:52:AA:33:B3:6A:8D:FB:42:81:7B:D8:47:DA:70:D4:AE:3F:1C:2E:53:31:12:8B:10:AC:1A:0F:30
+Valid until: Thursday, February 10, 2056
+----------
+
+> Task :capacitor-android:signingReport
+Variant: debugAndroidTest
+Config: debug
+Store: C:\Users\tuanh\.android\debug.keystore
+Alias: AndroidDebugKey
+MD5: 1D:7A:63:80:08:5B:6D:58:0E:C7:BA:E8:A2:65:B8:72
+SHA1: 15:5F:A1:BE:87:3A:CA:DA:54:BC:EE:B0:E8:C1:F2:3A:CC:40:61:F5
+SHA-256: 5E:DE:84:68:52:AA:33:B3:6A:8D:FB:42:81:7B:D8:47:DA:70:D4:AE:3F:1C:2E:53:31:12:8B:10:AC:1A:0F:30
+Valid until: Thursday, February 10, 2056
+----------
+
+> Task :capacitor-cordova-android-plugins:signingReport
+Variant: debugAndroidTest
+Config: debug
+Store: C:\Users\tuanh\.android\debug.keystore
+Alias: AndroidDebugKey
+MD5: 1D:7A:63:80:08:5B:6D:58:0E:C7:BA:E8:A2:65:B8:72
+SHA1: 15:5F:A1:BE:87:3A:CA:DA:54:BC:EE:B0:E8:C1:F2:3A:CC:40:61:F5
+SHA-256: 5E:DE:84:68:52:AA:33:B3:6A:8D:FB:42:81:7B:D8:47:DA:70:D4:AE:3F:1C:2E:53:31:12:8B:10:AC:1A:0F:30
+Valid until: Thursday, February 10, 2056
+----------
+
+> Task :codetrix-studio-capacitor-google-auth:signingReport
+Variant: debugAndroidTest
+Config: debug
+Store: C:\Users\tuanh\.android\debug.keystore
+Alias: AndroidDebugKey
+MD5: 1D:7A:63:80:08:5B:6D:58:0E:C7:BA:E8:A2:65:B8:72
+SHA1: 15:5F:A1:BE:87:3A:CA:DA:54:BC:EE:B0:E8:C1:F2:3A:CC:40:61:F5
+SHA-256: 5E:DE:84:68:52:AA:33:B3:6A:8D:FB:42:81:7B:D8:47:DA:70:D4:AE:3F:1C:2E:53:31:12:8B:10:AC:1A:0F:30
+Valid until: Thursday, February 10, 2056
+----------
+
+[Incubating] Problems report is available at: file:///C:/Users/tuanh/.gemini/antigravity/scratch/personal-finance-app/android/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1m 8s
+4 actionable tasks: 4 executed

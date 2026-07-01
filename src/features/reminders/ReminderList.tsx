@@ -49,7 +49,15 @@ export function ReminderList({ filter, onEdit }: ReminderListProps) {
     return (
         <div className="space-y-3">
             {filteredReminders.map(reminder => {
-                const dateTime = parseISO(`${reminder.date}T${reminder.time}`);
+                if (!reminder.date || !reminder.time) return null;
+                let dateTime: Date;
+                try {
+                    dateTime = parseISO(`${reminder.date}T${reminder.time}`);
+                    if (isNaN(dateTime.getTime())) throw new Error('Invalid date');
+                } catch (e) {
+                    console.error('Invalid reminder date:', reminder);
+                    return null;
+                }
                 const isOverdue = isPast(dateTime) && !isToday(dateTime) && !reminder.isCompleted;
 
                 return (

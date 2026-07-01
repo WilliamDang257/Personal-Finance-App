@@ -1,15 +1,17 @@
 import { useState, useMemo } from 'react';
 import { useStore } from '../../hooks/useStore';
 import { useTranslation } from '../../hooks/useTranslation';
+import { useCurrency } from '../../hooks/useCurrency';
 import { TransactionForm } from './TransactionForm';
 import { TransactionSummary } from './TransactionSummary';
-import { Plus, Trash2, Search, Pencil, Filter, ArrowLeft, ArrowRight, RefreshCw } from 'lucide-react';
+import { Plus, Trash2, Search, Pencil, Filter, ArrowLeft, ArrowRight } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import type { Transaction } from '../../types';
 
 export function TransactionsPage() {
     const { t } = useTranslation();
-    const { transactions, removeTransaction, settings, syncTransactionsFromSheets } = useStore();
+    const { transactions, removeTransaction, settings } = useStore();
+    const { formatDate } = useCurrency();
     const [isFormOpen, setIsFormOpen] = useState(false);
     const [activeTab, setActiveTab] = useState<'income' | 'expense'>('expense');
     const [search, setSearch] = useState('');
@@ -17,7 +19,7 @@ export function TransactionsPage() {
     const [sortBy, setSortBy] = useState<'date-desc' | 'date-asc' | 'amount'>('date-desc');
     const [selectedMonth, setSelectedMonth] = useState(new Date());
     const [editingTransaction, setEditingTransaction] = useState<Transaction | undefined>(undefined);
-    const [isSyncing, setIsSyncing] = useState(false);
+    
 
     const formatter = new Intl.NumberFormat(settings.language === 'vi' ? 'vi-VN' : (settings.language === 'ko' ? 'ko-KR' : 'en-US'), {
         style: 'currency',
@@ -73,19 +75,6 @@ export function TransactionsPage() {
         setEditingTransaction(undefined);
     };
 
-    const handleSync = async () => {
-        if (!settings.googleSheets?.enabled) {
-            alert('Google Sheets sync is not configured. Please set it up in Settings.');
-            return;
-        }
-        setIsSyncing(true);
-        try {
-            await syncTransactionsFromSheets(false);
-        } finally {
-            setIsSyncing(false);
-        }
-    };
-
     return (
         <div className="p-4 md:p-6 space-y-6">
             <div>
@@ -98,6 +87,7 @@ export function TransactionsPage() {
                 <div className="flex items-center justify-between border-b pb-1">
                     <div className="flex gap-4">
                         <button
+                            id="expenses-tab"
                             onClick={() => setActiveTab('expense')}
                             className={cn(
                                 "px-4 py-2 text-sm font-medium border-b-2 transition-colors -mb-1.5",
@@ -109,6 +99,7 @@ export function TransactionsPage() {
                             {t.transactions.expenses}
                         </button>
                         <button
+                            id="income-tab"
                             onClick={() => setActiveTab('income')}
                             className={cn(
                                 "px-4 py-2 text-sm font-medium border-b-2 transition-colors -mb-1.5",
@@ -158,16 +149,7 @@ export function TransactionsPage() {
 
                         {/* Action Buttons */}
                         <div className="flex gap-2 w-full sm:w-auto">
-                            {settings.googleSheets?.enabled && (
-                                <button
-                                    onClick={handleSync}
-                                    disabled={isSyncing}
-                                    className="flex-1 sm:flex-none flex items-center justify-center gap-2 rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-                                >
-                                    <RefreshCw className={`h-4 w-4 ${isSyncing ? 'animate-spin' : ''}`} />
-                                    {isSyncing ? 'Syncing...' : 'Sync'}
-                                </button>
-                            )}
+
                             <button
                                 onClick={handleAddNew}
                                 className={`flex-1 sm:flex-none inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium text-white shadow hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-ring ${activeTab === 'income' ? 'bg-emerald-600' : 'bg-red-600'
@@ -224,7 +206,7 @@ export function TransactionsPage() {
             </div>
 
             {/* Mobile List View */}
-            <div className="md:hidden space-y-4">
+            <div id="transactions-list-mobile" className="md:hidden space-y-4">
                 {filteredTransactions.length === 0 ? (
                     <div className="text-center text-muted-foreground py-8">
                         {t.transactions.noTransactions} {selectedMonth.toLocaleString(settings.language === 'vi' ? 'vi-VN' : (settings.language === 'ko' ? 'ko-KR' : 'default'), { month: 'long' })}.
@@ -236,7 +218,7 @@ export function TransactionsPage() {
                                 <div>
                                     <p className="font-medium text-foreground">{transaction.description}</p>
                                     <p className="text-xs text-muted-foreground mt-1">
-                                        {new Date(transaction.date).toLocaleDateString()} • {transaction.category}
+                                        {formatDate(transaction.date)} • {transaction.category}
                                     </p>
                                 </div>
                                 <p className={cn(
@@ -266,7 +248,7 @@ export function TransactionsPage() {
             </div>
 
             {/* Desktop Table View */}
-            <div className="hidden md:block rounded-xl border bg-card shadow-sm overflow-hidden">
+            <div id="transactions-list" className="hidden md:block rounded-xl border bg-card shadow-sm overflow-hidden">
                 <div className="overflow-x-auto">
                     <table className="w-full">
                         <thead className="border-b bg-muted/50">
@@ -299,7 +281,7 @@ export function TransactionsPage() {
                                 filteredTransactions.map((transaction) => (
                                     <tr key={transaction.id} className="hover:bg-muted/50 transition-colors">
                                         <td className="px-6 py-4 whitespace-nowrap text-sm">
-                                            {new Date(transaction.date).toLocaleDateString()}
+                                            {formatDate(transaction.date)}
                                         </td>
                                         <td className="px-6 py-4 text-sm font-medium">
                                             {transaction.description}

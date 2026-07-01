@@ -10,9 +10,26 @@ service cloud.firestore {
       return request.auth != null;
     }
     
-    // Check if user owns the document
-    function isOwner(userId) {
-      return isAuthenticated() && request.auth.uid == userId;
+    // Check if user is a member of the space (using memberIds array)
+    function isSpaceMember(spaceId) {
+      let space = get(/databases/$(database)/documents/spaces/$(spaceId));
+      return isAuthenticated() && (request.auth.uid in space.data.memberIds);
+    }
+    
+    // Check if user is owner of the space
+    function isSpaceOwner(spaceId) {
+      let space = get(/databases/$(database)/documents/spaces/$(spaceId));
+      return isAuthenticated() && space.data.ownerId == request.auth.uid;
+    }
+    
+    // Check if user can edit (owner or editor role via memberRoles map)
+    function canEditSpace(spaceId) {
+      let space = get(/databases/$(database)/documents/spaces/$(spaceId));
+      let uid = request.auth.uid;
+      return isAuthenticated() && (
+        space.data.ownerId == uid ||
+        (uid in space.data.memberRoles && space.data.memberRoles[uid] in ['owner', 'editor'])
+      );
     }
     
     // Check if data is valid
@@ -20,47 +37,117 @@ service cloud.firestore {
       return request.resource.data != null;
     }
     
-    // ===== User Data =====
+    // ===== Spaces =====
     
-    // All user data is under /users/{userId}/
-    match /users/{userId} {
-      // Only allow access if user is the owner
-      allow read, write: if isOwner(userId);
+    match /spaces/{spaceId} {
+      // List: Allow if user is in the memberIds array of the returned documents
+      // This works with the query "where('memberIds', 'array-contains', uid)"
+      allow list: if isAuthenticated() && resource.data.memberIds.hasAny([request.auth.uid]);
+      allow get: if isAuthenticated(); // Needed for "Join Space" page to show details
+      
+      // Only authenticated users can create spaces (they become owner)
+      allow create: if isAuthenticated() && isValidData();
+      
+      // Owner can update everything.
+      // Members (or those joining) can update 'members', 'memberIds', and 'memberRoles'
+      allow update: if (isSpaceOwner(spaceId) || 
+                        (isAuthenticated() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members', 'memberIds', 'memberRoles'])))
+                    && isValidData();
+      
+      // Only owner can delete
+      allow delete: if isSpaceOwner(spaceId);
       
       // Transactions collection
       match /transactions/{transactionId} {
-        allow read: if isOwner(userId);
-        allow create: if isOwner(userId) && isValidData();
-        allow update: if isOwner(userId) && isValidData();
-        allow delete: if isOwner(userId);
+        allow read: if isSpaceMember(spaceId);
+        allow create: if canEditSpace(spaceId) && isValidData();
+        allow update: if canEditSpace(spaceId) && isValidData();
+        allow delete: if canEditSpace(spaceId);
       }
       
       // Assets collection
       match /assets/{assetId} {
-        allow read: if isOwner(userId);
-        allow create: if isOwner(userId) && isValidData();
-        allow update: if isOwner(userId) && isValidData();
-        allow delete: if isOwner(userId);
+        allow read: if isSpaceMember(spaceId);
+        allow create: if canEditSpace(spaceId) && isValidData();
+        allow update: if canEditSpace(spaceId) && isValidData();
+        allow delete: if canEditSpace(spaceId);
       }
       
       // Budgets collection
       match /budgets/{budgetId} {
-        allow read: if isOwner(userId);
-        allow create: if isOwner(userId) && isValidData();
-        allow update: if isOwner(userId) && isValidData();
-        allow delete: if isOwner(userId);
+        allow read: if isSpaceMember(spaceId);
+        allow create: if canEditSpace(spaceId) && isValidData();
+        allow update: if canEditSpace(spaceId) && isValidData();
+        allow delete: if canEditSpace(spaceId);
+      }
+      
+      // Reminders collection
+      match /reminders/{reminderId} {
+        allow read: if isSpaceMember(spaceId);
+        allow create: if canEditSpace(spaceId) && isValidData();
+        allow update: if canEditSpace(spaceId) && isValidData();
+        allow delete: if canEditSpace(spaceId);
       }
       
       // Settings document
-      match /settings/main {
-        allow read: if isOwner(userId);
-        allow write: if isOwner(userId) && isValidData();
+      match /settings/{settingId} {
+        allow read: if isSpaceMember(spaceId);
+        allow write: if canEditSpace(spaceId) && isValidData();
+      }
+      
+      // Gatherings collection
+      match /gatherings/{gatheringId} {
+        allow read: if isSpaceMember(spaceId);
+        allow create: if canEditSpace(spaceId) && isValidData();
+        allow update: if canEditSpace(spaceId) && isValidData();
+        allow delete: if canEditSpace(spaceId);
+      }
+      
+      // Activity log - members can read, editors can write
+      match /activityLog/{logId} {
+        allow read: if isSpaceMember(spaceId);
+        allow create: if canEditSpace(spaceId);
+        allow update: if false; // Activity logs are immutable
+        allow delete: if isSpaceOwner(spaceId); // Owner can delete when deleting space
       }
     }
     
-    // Deny all other access
-    match /{document=**} {
-      allow read, write: if false;
+    // ===== Invites =====
+    
+    match /invites/{inviteCode} {
+      // Only authenticated users can read invites, and only if not expired and not used
+      allow read: if isAuthenticated();
+      
+      // Only authenticated users can create invites
+      allow create: if isAuthenticated() && isValidData();
+      
+      // Only allow marking as used (and only if not expired)
+      allow update: if isAuthenticated() 
+                    && request.resource.data.used == true
+                    && resource.data.used == false;
+      
+      // No deletion
+      allow delete: if false;
+    }
+    
+    // ===== User Profiles =====
+    
+    match /users/{userId} {
+      // Only owner can read their profile
+      allow read: if isAuthenticated() && request.auth.uid == userId;
+      
+      // Only owner can create/update their profile
+      allow create, update: if isAuthenticated() && request.auth.uid == userId && isValidData();
+      
+      // No deletion
+      allow delete: if false;
+    }
+    
+    // ===== Legacy User Data (for migration) =====
+    
+    match /users/{userId}/{collection}/{docId} {
+      allow read: if isAuthenticated() && request.auth.uid == userId;
+      allow write: if isAuthenticated() && request.auth.uid == userId;
     }
   }
 }

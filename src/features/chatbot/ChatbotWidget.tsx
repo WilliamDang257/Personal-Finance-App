@@ -57,7 +57,7 @@ export function ChatbotWidget() {
                     id="chatbot-trigger"
                     onClick={() => setIsOpen(true)}
                     className="fixed bottom-6 right-6 z-50 overflow-hidden h-16 w-16 rounded-full shadow-lg hover:scale-110 transition-transform duration-200 border-2 border-primary"
-                    title="Open Finance Bro"
+                    title="Open Finance Assistant"
                 >
                     <img
                         src={HUH_CAT_GIF}
@@ -69,7 +69,7 @@ export function ChatbotWidget() {
 
             {/* Chat Panel */}
             {isOpen && (
-                <div className="fixed bottom-6 right-6 z-50 flex flex-col w-96 h-[600px] rounded-xl border bg-card shadow-2xl overflow-hidden">
+                <div id="chatbot-panel" className="fixed bottom-6 right-6 z-50 flex flex-col w-96 h-[600px] rounded-xl border bg-card shadow-2xl overflow-hidden">
                     {/* Header */}
                     <div className="flex items-center justify-between p-4 border-b bg-primary text-primary-foreground">
                         <div className="flex items-center gap-3">
@@ -81,7 +81,7 @@ export function ChatbotWidget() {
                                 />
                             </div>
                             <div>
-                                <h3 className="font-bold text-lg leading-none">Finance Bro</h3>
+                                <h3 className="font-bold text-lg leading-none">Finance Assistant</h3>
                                 <span className="text-xs text-primary-foreground/80">Meow money problems?</span>
                             </div>
                         </div>
@@ -115,11 +115,13 @@ export function ChatbotWidget() {
                             </div>
                         )}
 
-                        {messages.map((message) => (
-                            <div
-                                key={message.id}
-                                className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
-                            >
+                        {messages
+                            .filter(m => !m.content.startsWith('__FUNCTION_CALL__:') && !m.content.startsWith('__FUNCTION_RESPONSE__:'))
+                            .map((message) => (
+                                <div
+                                    key={message.id}
+                                    className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
+                                >
                                 <div
                                     className={`max-w-[80%] rounded-lg px-4 py-2 ${message.role === 'user'
                                         ? 'bg-primary text-primary-foreground'

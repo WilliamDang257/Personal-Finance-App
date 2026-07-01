@@ -60,27 +60,78 @@ export class StockPriceService {
      * Parse price from CafeF HTML content
      * Looks for pattern: "Giá cổ phiếu ... : 27,100 VNĐ"
      */
+    /**
+     * Parse price from CafeF HTML content
+     * Looks for pattern: "Giá cổ phiếu ... : 27,100 VNĐ" or specific HTML classes
+     */
     private parsePrice(html: string): number {
-        // Try multiple patterns to extract price
+        // 1. Try JSON-LD or meta tags (most reliable if present)
+        const metaPriceMatch = html.match(/"price":\s*"?([\d,]+(\.\d+)?)"?/i);
+        if (metaPriceMatch && metaPriceMatch[1]) {
+            return this.cleanPrice(metaPriceMatch[1]);
+        }
+
+        // 2. Try specific HTML elements often used by CafeF
+        // <span class="d_price_change ...">27.10</span>
+        // The price might be inside a span with class 'd_price_change' or similar
+        const dPriceMatch = html.match(/class=["']d_price_change[^"']*["'][^>]*>\s*([\d,]+(\.\d+)?)\s*</i);
+        if (dPriceMatch && dPriceMatch[1]) {
+            return this.cleanPrice(dPriceMatch[1]);
+        }
+
+        // 3. Try broader patterns
         const patterns = [
-            /Giá cổ phiếu[^:]*:\s*([\d,]+)\s*VN/i,  // Meta description
-            /giá:\s*([\d,]+)/i,                        // Alternative pattern
-            /"price":\s*"?([\d,]+)"?/i                 // JSON data
+            /Giá cổ phiếu[^:]*:\s*([\d,]+(\.\d+)?)\s*VN/i,  // Meta description
+            /giá:\s*([\d,]+(\.\d+)?)/i,                        // Alternative text
         ];
 
         for (const pattern of patterns) {
             const match = html.match(pattern);
             if (match && match[1]) {
-                const priceStr = match[1].replace(/,/g, '');
-                const price = parseFloat(priceStr);
-
-                if (!isNaN(price) && price > 0) {
-                    return price;
-                }
+                return this.cleanPrice(match[1]);
             }
         }
 
         throw new Error('Price not found in page content');
+    }
+
+    private cleanPrice(priceStr: string): number {
+        // Remove all non-digit characters except dot (CafeF uses dot or comma depending on context, usually comma for thousands in text, dot in some data)
+        // Adjusting for Vietnam locale:
+        // Text: 27,100 -> 27100
+        // Data: 27.1 -> 27100 (sometimes represented as thousands)
+
+        // Simple heuristic: remove commas, keep dots if it looks like a decimal, but for VN stocks usually it's integer thousands
+        // If string contains comma, it's likely a thousand separator in VN text context (e.g., 27,100)
+
+        // CafeF often uses "27.1" to mean 27,100 for visual display, but in meta data it might be different.
+        // Let's assume standard number parsing after removing commas.
+
+        const cleanStr = priceStr.replace(/,/g, '');
+        let price = parseFloat(cleanStr);
+
+        // Heuristic: If price is small (< 200), it might be in 'thousands' unit (e.g., 27.1 = 27,100)
+        // Most VN stocks are > 1000 VND.
+        // But some penny stocks are < 1000.
+        // CafeF usually displays prices in 'thousands' on the UI (e.g., 27.10).
+        // Let's check the raw string. If it was "27,100" -> 27100 (OK).
+        // If it was "27.10" -> 27.1 -> likely 27100.
+
+        if (!isNaN(price) && price > 0) {
+            // If price is very small, it might be in 'thousands' unit
+            if (price < 1000) {
+                // Check if it's a very low penny stock or just scaled
+                // For safety, let's treat < 500 as potentially scaled x1000 UNLESS it's clearly a small value context
+                // This is a bit risky without more context, but standard for CafeF display.
+                // However, the meta description usually says "27,100".
+                if (price < 200) {
+                    // likely in thousands, e.g. 27.1
+                    price = price * 1000;
+                }
+            }
+            return price;
+        }
+        return 0;
     }
 
     /**

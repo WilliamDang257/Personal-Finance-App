@@ -12,6 +12,13 @@ dist
 dist-ssr
 *.local
 
+# Environment Variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
@@ -22,3 +29,21 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Build logs and output files
+build_error.log
+build_log.txt
+build_log_utf8.txt
+error-output.txt
+vitest-error.txt
+out.json
+out.txt
+
+# Build and release directories
+dist-electron
+release
+
+# Playwright and test outputs
+playwright-report/
+test-results/
+

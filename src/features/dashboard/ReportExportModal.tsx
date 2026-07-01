@@ -3,7 +3,7 @@ import { useReactToPrint } from 'react-to-print';
 import { Printer, X, Download } from 'lucide-react';
 import { useStore } from '../../hooks/useStore';
 import { startOfWeek, endOfWeek, startOfYear, endOfYear, startOfMonth, endOfMonth, isWithinInterval, parseISO } from 'date-fns';
-import { ReportDocument } from './ReportDocument';
+import { ReportDocument } from './ReportDocument.tsx';
 
 interface ReportExportModalProps {
     onClose: () => void;
